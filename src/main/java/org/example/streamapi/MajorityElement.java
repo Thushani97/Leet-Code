@@ -1,20 +1,68 @@
 package org.example.streamapi;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class MajorityElement {
     public static void main(String[] args){
+
         System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
+//        iterateMap();
+    }
+
+    public static void iterateMap(){
+        Map<Integer, Integer> map = new HashMap<>(4);
+        map.put(1,10);
+        map.put(2,20);
+        map.put(3,30);
+        map.put(4,40);
+        map.put(5,50);
+
+        for (int x: map.keySet()){
+            System.out.println(x);
+        }
+
+        for (int y : map.values()){
+            System.out.println("values "+ y);
+        }
+
+        for(Map.Entry<Integer,Integer> z : map.entrySet()){
+            System.out.println("key "+z.getKey());
+            System.out.println("value "+z.getValue());
+        }
     }
 
     public static int majorityElement(int[] nums) {
+         Map<Integer, Integer> map = new HashMap<>();
+
+         for (int i  = 0 ; i<nums.length; i++){
+             if(map.containsKey(nums[i])){
+                 map.put(nums[i],map.get(nums[i])+1);
+             }else{
+                 map.put(nums[i],1);
+             }
+         }
+
+         int val = 0;
+         int key = 0;
+
+        for (Map.Entry<Integer,Integer> entry: map.entrySet()){
+            if(entry.getValue()>val){
+                val=entry.getValue();
+                key = entry.getKey();
+            }
+        }
+        return key;
+    }
+
+
+    public static int copiedAnswer(int[] nums){
         return Arrays.stream(nums)// int [] -> IntStream
                 .boxed() // IntStream -> Stream<Integer> bcz groupingBy works only for Obj
                 .collect(Collectors.groupingBy( // terminal Operation
-                       x->x,
+                        x->x,
                         Collectors.counting()
                 ))
                 .entrySet()
@@ -23,6 +71,7 @@ public class MajorityElement {
                 .get()
                 .getKey();
     }
+
 }
 
 /*Example 1:
