@@ -9,7 +9,7 @@ public class MajorityElement {
     public static void main(String[] args){
 
         System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-//        iterateMap();
+        iterateMap();
     }
 
     public static void iterateMap(){
@@ -20,17 +20,19 @@ public class MajorityElement {
         map.put(4,40);
         map.put(5,50);
 
+
         for (int x: map.keySet()){
-            System.out.println(x);
+            System.out.println("keys "+x);
+
         }
 
         for (int y : map.values()){
-            System.out.println("values "+ y);
+            System.out.println("values "+y);
         }
 
-        for(Map.Entry<Integer,Integer> z : map.entrySet()){
-            System.out.println("key "+z.getKey());
-            System.out.println("value "+z.getValue());
+        for (Map.Entry<Integer, Integer> z:map.entrySet()){
+            System.out.println("keys "+z.getKey());
+            System.out.println("values "+z.getKey());
         }
     }
 
