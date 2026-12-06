@@ -8,10 +8,28 @@ import java.util.stream.Collectors;
 public class MajorityElement {
     public static void main(String[] args){
 
-        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        iterateMap();
+//        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
+        bubbleSort(new int[] {3,1,4,5,2});
+//        iterateMap();
     }
 
+    public static void bubbleSort(int[] nums){
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i+1; j < nums.length; j++) {
+                if(nums[i]>nums[j]){
+                    int tem = nums[i];
+                    nums[i] = nums[j];
+                    nums[j] = tem;
+                }
+            }
+        }
+
+        Arrays.stream(nums).forEach(x-> System.out.println(x));
+    }
+
+
+
+// Iteration methods for a map
     public static void iterateMap(){
         Map<Integer, Integer> map = new HashMap<>(4);
         map.put(1,10);
