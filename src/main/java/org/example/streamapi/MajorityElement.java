@@ -5,28 +5,77 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+
+/*
+* What I have learnt from this question-->
+* How to iterate through a map
+* Bubble sort
+* Upgraded version of Bubble sort
+* Selection sort - learn this
+*
+* */
 public class MajorityElement {
     public static void main(String[] args){
 
 //        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        selectionSort(new int[] {3,1,4,5,2});
+        selectionSort(new int[] {1,2,3,4});
+//        bubbleSort(new int[] {5,4,3,2,1});
+//        bubbleSortUpgraded(new int[] {1,2,3,6,5,4});
+
 //        iterateMap();
     }
 
     public static void selectionSort(int[] nums){
-        for (int i = 0; i < nums.length; i++) {
+        for (int i = 0; i < nums.length-1; i++) {
+            int index = 0;
             for (int j = i+1; j < nums.length; j++) {
                 if(nums[i]>nums[j]){
-                    int tem = nums[i];
-                    nums[i] = nums[j];
-                    nums[j] = tem;
+                    index=j;
                 }
+            }
+            int temp = nums[i];
+            nums[i] = nums[index];
+            nums[index]=temp;
+        }
+
+        Arrays.stream(nums).forEach(x-> System.out.println(x));
+    }
+
+
+    //    Best case -> O(n) & Worst case -> O(n2)
+    public static void bubbleSortUpgraded(int[] nums){
+        for (int i = 0; i < nums.length-1; i++) {
+            boolean swap = false;
+            for (int j = 0; j < nums.length-1-i; j++) {
+                if(nums[j]>nums[j+1]){
+                    int temp = nums[j];
+                    nums[j]= nums[j+1];
+                    nums[j+1]=temp;
+                    swap= true;
+                }
+            }
+            if(!swap){
+                break;
             }
         }
 
         Arrays.stream(nums).forEach(x-> System.out.println(x));
     }
 
+//    Worst case-> O(n2)
+    public static void bubbleSort(int[] nums){
+        for (int i = 0; i < nums.length-1; i++) {
+            for (int j = 0; j < nums.length-1-i; j++) {
+                if(nums[j]>nums[j+1]){
+                    int temp = nums[j];
+                    nums[j]= nums[j+1];
+                    nums[j+1]=temp;
+                }
+            }
+        }
+
+        Arrays.stream(nums).forEach(x-> System.out.println(x));
+    }
 
 
 // Iteration methods for a map
