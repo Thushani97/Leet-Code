@@ -9,11 +9,11 @@ public class MajorityElement {
     public static void main(String[] args){
 
 //        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        bubbleSort(new int[] {3,1,4,5,2});
+        selectionSort(new int[] {3,1,4,5,2});
 //        iterateMap();
     }
 
-    public static void bubbleSort(int[] nums){
+    public static void selectionSort(int[] nums){
         for (int i = 0; i < nums.length; i++) {
             for (int j = i+1; j < nums.length; j++) {
                 if(nums[i]>nums[j]){
