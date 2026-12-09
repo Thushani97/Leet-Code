@@ -1,5 +1,6 @@
 package org.example.streamapi;
 
+import java.lang.module.FindException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +19,7 @@ public class MajorityElement {
     public static void main(String[] args){
 
 //        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        selectionSort(new int[] {1,2,3,4});
+        selectionSort(new int[] {1,2,3,4,5});
 //        bubbleSort(new int[] {5,4,3,2,1});
 //        bubbleSortUpgraded(new int[] {1,2,3,6,5,4});
 
@@ -26,16 +27,16 @@ public class MajorityElement {
     }
 
     public static void selectionSort(int[] nums){
-        for (int i = 0; i < nums.length-1; i++) {
-            int index = 0;
-            for (int j = i+1; j < nums.length; j++) {
-                if(nums[i]>nums[j]){
+        for(int i=0; i<nums.length;i++){
+            int index=i;
+            for (int j = i+1; j <nums.length ; j++) {
+                if(nums[index]>nums[j]){
                     index=j;
                 }
             }
-            int temp = nums[i];
-            nums[i] = nums[index];
-            nums[index]=temp;
+            int temp=nums[index];
+            nums[index]=nums[i];
+            nums[i]=temp;
         }
 
         Arrays.stream(nums).forEach(x-> System.out.println(x));
