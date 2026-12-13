@@ -19,15 +19,37 @@ public class MajorityElement {
     public static void main(String[] args){
 
 //        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        selectionSort(new int[] {1,2,3,4,5});
+        majorityElementV1(new int[] {3,3,2,1,1,1,1,2,3});
+//        selectionSort(new int[] {1,2,3,4,5});
 //        bubbleSort(new int[] {5,4,3,2,1});
 //        bubbleSortUpgraded(new int[] {1,2,3,6,5,4});
 
 //        iterateMap();
     }
 
+    public static void majorityElementV1(int[] nums){
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            System.out.println("Current value:"+ nums[i]);
+            if(!map.containsKey(nums[i])){
+                map.put(nums[i],1);
+            }else{
+                System.out.println("Get nums i value: "+ map.get(nums[i]));
+                map.getOrDefault(nums[i],map.get(nums[i])+1);
+            }
+        }
+
+//        for(Map.Entry<Integer,Integer> output:map.entrySet()){
+//            System.out.println(output.getKey());
+//            System.out.println("Value "+ output.getValue());
+//        }
+    }
+
+
+//    --- Worst & Bast case : O(n2) -----
     public static void selectionSort(int[] nums){
-        for(int i=0; i<nums.length;i++){
+        for(int i=0; i<nums.length-1;i++){
             int index=i;
             for (int j = i+1; j <nums.length ; j++) {
                 if(nums[index]>nums[j]){
