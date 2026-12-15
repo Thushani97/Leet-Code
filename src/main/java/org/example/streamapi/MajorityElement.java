@@ -19,7 +19,7 @@ public class MajorityElement {
     public static void main(String[] args){
 
 //        System.out.println(majorityElement(new int[] {3,3,2,1,1,1,1,2,3}));
-        majorityElementV1(new int[] {3,3,2,1,1,1,1,2,3});
+        System.out.println(majorityElementV2(new int[] {1,2,2,4,4,5,2,2,2,2}));
 //        selectionSort(new int[] {1,2,3,4,5});
 //        bubbleSort(new int[] {5,4,3,2,1});
 //        bubbleSortUpgraded(new int[] {1,2,3,6,5,4});
@@ -27,23 +27,37 @@ public class MajorityElement {
 //        iterateMap();
     }
 
-    public static void majorityElementV1(int[] nums){
+    public static int majorityElementV2(int[] nums){
         Map<Integer, Integer> map = new HashMap<>();
 
         for (int i = 0; i < nums.length; i++) {
-            System.out.println("Current value:"+ nums[i]);
+            // key , value
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1); // to remove if condition to check the presence of key, we can use this
+            if(map.get(nums[i])>nums.length/2){
+                return nums[i];
+            }
+        }
+        return 0;
+    }
+    public static int majorityElementV1(int[] nums){
+        Map<Integer, Integer> map = new HashMap<>();
+
+        if(nums.length==1){
+            return nums[0];
+        }
+        for (int i = 0; i < nums.length; i++) {
             if(!map.containsKey(nums[i])){
                 map.put(nums[i],1);
             }else{
-                System.out.println("Get nums i value: "+ map.get(nums[i]));
-                map.getOrDefault(nums[i],map.get(nums[i])+1);
+
+                map.put(nums[i],map.get(nums[i])+1);
+                if(map.get(nums[i])>nums.length/2){
+                    return nums[i];
+                }
             }
         }
 
-//        for(Map.Entry<Integer,Integer> output:map.entrySet()){
-//            System.out.println(output.getKey());
-//            System.out.println("Value "+ output.getValue());
-//        }
+        return 0;
     }
 
 
