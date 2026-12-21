@@ -1,4 +1,4 @@
-package org.example.streamapi;
+package org.example.secondtry;
 
 public class LongestCommonPrefix {
     public static void main(String[] args){

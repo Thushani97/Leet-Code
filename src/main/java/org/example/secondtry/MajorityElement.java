@@ -1,6 +1,5 @@
-package org.example.streamapi;
+package org.example.secondtry;
 
-import java.lang.module.FindException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;

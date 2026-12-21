@@ -1,6 +1,5 @@
-package org.example.streamapi;
+package org.example.secondtry;
 
-import java.io.FilterOutputStream;
 import java.util.Arrays;
 
 
