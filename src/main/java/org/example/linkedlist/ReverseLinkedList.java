@@ -13,15 +13,24 @@ public class ReverseLinkedList {
                                         new ListNode(5)))));
 
 //        reverseLinkedListV1(head);
-        reverseLinkedListV2(head);
-    }
-    public static ListNode reverseLinkedListV2(ListNode list) {
-        while (list!=null){
-            list.next.next=list.next;
-            list=list.next;
-            System.out.println(list.val);
+        ListNode output = reverseLinkedListV2(head);
+        while (output!=null){
+            System.out.println(output.val);
+            output=output.next;
         }
-        return null;
+    }
+    public static ListNode reverseLinkedListV2(ListNode head) {
+
+        ListNode pre = null;
+        ListNode current = head;
+        while (current!=null){
+            ListNode next = current.next; // save the forwarding array
+            current.next = pre; // reverse the list
+            pre = current;
+
+            current = next;
+        }
+        return pre;
 
     }
 //    Used an extra memory

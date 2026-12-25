@@ -8,7 +8,7 @@ public class MiddleOfTheLinkedlist {
         head.next.next.next = new ListNode(4);
         head.next.next.next.next = new ListNode(5);
 //        head.next.next.next.next.next = new ListNode(6);
-        ListNode output = middleNode(head);
+        ListNode output = middleNode3(head);
         while (output!=null){
             System.out.println(output.val);
             output=output.next;
@@ -41,8 +41,20 @@ public class MiddleOfTheLinkedlist {
         return head;
     }
 
+//    2026 / 12/ 25 : Slow and fast pointer technique
+    public static ListNode middleNode3(ListNode head) {
+        ListNode dummy = head;
+
+        while (dummy!=null && dummy.next!=null){
+            dummy=dummy.next.next;
+            head=head.next;
+        }
+            return head;
+
+    }
 
 
-}
+
+    }
 
 

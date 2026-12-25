@@ -23,7 +23,7 @@ public class LengthofLastWord {
         return count;
     }
 
-
+    // Space complexity = O(n)
     public static int lengthOfLastWordV1(String s) {
         String[] list=s.trim().split(" "); // space complexity = O(n)
         int result = list[list.length-1].length();
