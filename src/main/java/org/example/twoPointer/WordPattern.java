@@ -9,8 +9,27 @@ import java.util.Objects;
 public class WordPattern {
 
     public static void main(String[] args){
-        System.out.println(wordPattern("abba"," dog dog dog dog "));
+
+        System.out.println(wordPattern1("aac"," dog dog dog "));
     }
+
+    // 2026/12/25
+    public static boolean wordPattern1(String pattern, String s) {
+        String[] words = s.trim().split(" ");
+
+        if(pattern.length()!=words.length) return false;
+        Map<Character,String> map = new HashMap<>();
+        for (int i = 0; i < pattern.length(); i++) {
+            if(!map.containsKey(pattern.charAt(i)) && !map.containsValue(words[i]) ) {
+                map.put(pattern.charAt(i), words[i]);
+//            } else if (!map.get(pattern.charAt(i)).equals( words[i])) {
+            } else if (!Objects.equals(map.get(pattern.charAt(i)), words[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static boolean wordPattern(String pattern, String s) {
         char[] patternArr = pattern.toCharArray();
         String[] sArr = s.trim().split(" ");
