@@ -6,11 +6,46 @@ import java.util.List;
 
 public class ValidPalindrome {
     static void main(String[] args){
-        System.out.println(isPalindrome("A man, a plan, a canal: Panama"));
+//        System.out.println(isPalindrome3("A mann, a plan, a canal: Panama"));
+        System.out.println(isPalindrome3("0450 sjdkds req 34 43 34rp"));
 //        System.out.println(isPalindrome("race a car"));
     }
 
-    public static boolean isPalindrome(String s) {
+    /*
+     * Time complexity - O(n)
+     * Space complexity - O(1)
+     */
+    public static boolean isPalindrome3(String s) {
+        if(s.isEmpty()) return true;
+        int left =0;
+        int right = s.length()-1;
+        while (left<right){
+            char leftChar = s.charAt(left);
+            char rightChar = s.charAt(right);
+            boolean condition = String.valueOf(leftChar).equalsIgnoreCase(String.valueOf(rightChar));
+
+            if((Character.isLetterOrDigit(leftChar) && Character.isLetterOrDigit(rightChar)
+                && condition )
+            || (!Character.isLetterOrDigit(leftChar) && !Character.isLetterOrDigit(rightChar) )){
+                left++;
+                right--;
+            } else if (!Character.isLetterOrDigit(leftChar)) {
+                left++;
+            }else if(!Character.isLetterOrDigit(rightChar)){
+                right--;
+            } else if (!condition) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+
+
+
+
+        public static boolean isPalindrome(String s) {
 
         /*
          * Time complexity -
