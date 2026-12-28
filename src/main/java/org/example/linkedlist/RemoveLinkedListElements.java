@@ -10,26 +10,29 @@ public class RemoveLinkedListElements {
         head.next.next.next.next.next = new ListNode(6);
 
         ListNode output = removeElement(head,6);
+//        ListNode output = removeElement(head,6);
         while (output!=null){
             System.out.println(output.val);
             output=output.next;
         }
     }
 
-    public static ListNode removeElement(ListNode list,int v) {
+    public static ListNode removeElement(ListNode head,int val) {
+
+
         ListNode dummy = new ListNode(-1);
-        dummy.next = list;
+        dummy.next = head;
+        ListNode prev = dummy; // earlier this was head
 
 
-        while (list!=null){
-            if (list.val!=v){
-                list=list.next;
+        while (head!=null){
+            if (head.val!=val){
+                prev = head;
             }
             else {
-               ListNode temp = list.next;
-               list=temp;
-
+               prev.next = head.next;
             }
+                head=head.next;
         }
 
         return dummy.next;
