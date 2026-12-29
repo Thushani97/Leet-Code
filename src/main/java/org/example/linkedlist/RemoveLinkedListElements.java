@@ -2,8 +2,8 @@ package org.example.linkedlist;
 
 public class RemoveLinkedListElements {
     public static void main(String[] args){
-        ListNode head = new ListNode(1);
-        head.next = new ListNode(2);
+        ListNode head = new ListNode(6);
+        head.next = new ListNode(7);
         head.next.next = new ListNode(6);
         head.next.next.next = new ListNode(6);
         head.next.next.next.next = new ListNode(5);

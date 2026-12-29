@@ -4,7 +4,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SummaryRange {
-    public static List<String> summaryRanges(int[] nums) {
+    public static void main(String[] args){
+//        List<String> result = summaryRanges1(new int[]{0,1,2,4,5,7});
+//        List<String> result = summaryRanges(new int[]{-2147483648,-2147483647,2147483647});
+        List<String> result = summaryRanges2(new int[]{0,2,3,4,6,8,9});
+        for (String string:result)
+            System.out.println(string);
+    }
+    public static List<String> summaryRanges2(int[] nums) {
+        List<String> output = new ArrayList<>();
+        int count = 0;
+        while (count<nums.length){
+            String start = String.valueOf(nums[count]);
+            String end = "";
+            while ( count+1<nums.length && nums[count]+1==nums[count+1] ){ // check for index out bound ex
+                count++;
+                end=String.valueOf(nums[count]);
+            }
+            count++;
+            if (!end.isEmpty())
+                output.add(start+"->"+end);
+            else
+                output.add(start);
+        }
+
+        return output;
+    }
+
+    public static List<String> summaryRanges1(int[] nums) {
         List<String> output = new ArrayList<>();
         for (int i=0 ; i< nums.length-1; i++){
             if( (long)nums[i]+1 != nums[i+1]){
@@ -24,13 +51,7 @@ public class SummaryRange {
         return output;
     }
 
-    public static void main(String[] args){
-        List<String> result = summaryRanges(new int[]{0,1,2,4,5,7});
-//        List<String> result = summaryRanges(new int[]{-2147483648,-2147483647,2147483647});
-//        List<String> result = summaryRanges(new int[]{0,2,3,4,6,8,9});
-        for (String string:result)
-            System.out.println(string);
-    }
+
 }
 
 
