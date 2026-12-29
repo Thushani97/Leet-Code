@@ -15,17 +15,17 @@ public class SummaryRange {
         List<String> output = new ArrayList<>();
         int count = 0;
         while (count<nums.length){
-            String start = String.valueOf(nums[count]);
-            String end = "";
+            int start = nums[count];
+            int end = 0;
             while ( count+1<nums.length && nums[count]+1==nums[count+1] ){ // check for index out bound ex
                 count++;
-                end=String.valueOf(nums[count]);
+                end=nums[count];
             }
             count++;
-            if (!end.isEmpty())
+            if (end != 0)
                 output.add(start+"->"+end);
             else
-                output.add(start);
+                output.add(String.valueOf(start));
         }
 
         return output;
