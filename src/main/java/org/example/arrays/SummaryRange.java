@@ -27,7 +27,6 @@ public class SummaryRange {
             else
                 output.add(String.valueOf(start));
         }
-
         return output;
     }
 
