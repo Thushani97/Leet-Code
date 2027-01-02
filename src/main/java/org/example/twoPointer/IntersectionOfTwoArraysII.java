@@ -10,6 +10,8 @@ public class IntersectionOfTwoArraysII {
         intersect(new int[]{4,9,5},new int[]{9,4,9,8,4});
     }
 
+    // time complexity - O (n+m)
+    // space complexity - O (n)
     public static int[] intersect(int[] nums1, int[] nums2) { // nums1 = [4,9,5], nums2 = [9,4,9,8,4]
 
         Map<Integer,Integer> map1 = new HashMap<>(); // 9-4
